@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For Alex 💛</title>
+  <style>
+    :root {
+      --bg: #fffdf7;
+      --text: #222;
+      --accent: #ffb84d;
+    }
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      font-family: system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    /* Girl talking */
+    .intro {
+      text-align: center;
+      animation: fadeIn 1.5s ease;
+    }
+    .girl {
+      font-size: 70px;
+    }
+    .speech {
+      margin-top: 12px;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+    .kiss-btn {
+      margin-top: 20px;
+      font-size: 40px;
+      cursor: pointer;
+      animation: pulse 1.5s infinite;
+    }
+
+    /* Envelope */
+    .envelope {
+      position: relative;
+      width: 280px;
+      height: 180px;
+      background: #fff3d4;
+      border: 2px solid #e0c080;
+      border-radius: 6px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      cursor: pointer;
+      transform: scale(0.95);
+      transition: transform 0.5s ease;
+      display: none;
+      overflow: hidden;
+    }
+    .envelope:hover {
+      transform: scale(1);
+    }
+    .flap {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 50%;
+      background: #ffe08a;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top;
+      transition: transform 1s ease;
+      z-index: 2;
+    }
+    .envelope.open .flap {
+      transform: rotateX(180deg);
+    }
+
+    /* Letter inside */
+    .letter {
+      position: absolute;
+      bottom: -100%; left: 10px;
+      width: 260px; height: 150px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      z-index: 1;
+      transition: bottom 1.5s ease;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      font-weight: bold;
+      color: #555;
+    }
+    .envelope.open .letter {
+      bottom: 40px; /* slides out */
+    }
+
+    /* Swing effect */
+    .swing {
+      animation: swing 1s ease forwards;
+    }
+    @keyframes swing {
+      20% { transform: rotate(10deg); }
+      40% { transform: rotate(-8deg); }
+      60% { transform: rotate(6deg); }
+      80% { transform: rotate(-4deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .message {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 16px;
+      opacity: 0.7;
+      display: none;
+    }
+
+    /* Overlay for letter */
+    .overlay {
+      position: fixed; inset:0;
+      display:flex; align-items:center; justify-content:center;
+      backdrop-filter: blur(6px);
+      z-index: 10;
+      background: rgba(255,255,255,0.7);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+    .overlay.show {
+      opacity: 1; pointer-events: all;
+    }
+    .card {
+      background: rgba(255,255,255,0.95);
+      border-radius: 16px; padding: 28px;
+      max-width: 760px; width: 90%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      position: relative;
+      color: #222;
+    }
+    .close-btn {
+      position: absolute; top: 12px; right: 12px;
+      background: transparent; border: none;
+      color: #444; font-size: 20px; cursor: pointer;
+    }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    .typewriter {
+      white-space: pre-wrap;
+      font-family: Georgia, serif;
+      font-size: 17px; line-height: 1.45;
+      min-height: 100px;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      font-size: 22px;
+      animation: floatUp 8s linear infinite;
+      opacity: 0.7; pointer-events: none;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.6); opacity:0; }
+      20% { opacity:1; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity:0; }
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {opacity:0; transform: translateY(20px);}
+      to {opacity:1; transform: translateY(0);}
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1);}
+      50% { transform: scale(1.2);}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Step 1: Girl intro -->
+  <div class="intro" id="intro">
+    <div class="girl">👩🏻</div>
+    <div class="speech">
+      Hey Alex, I have something for you.<br/>
+      Can you guess what it is? 😝<br/><br/>
+      If yes… please kiss me by clicking my lips 💋
+    </div>
+    <div class="kiss-btn" id="kiss">💋</div>
+  </div>
+
+  <!-- Step 2: Envelope -->
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="letter">💌</div>
+  </div>
+  <p class="message" id="msg">Are you ready? If yes… open me slowly 😏</p>
+
+  <!-- Step 3: Love Letter -->
+  <div id="overlay" class="overlay">
+    <div class="card">
+      <button class="close-btn" onclick="closeLetter()">✕</button>
+      <h1>For Alex 💛</h1>
+      <div id="type" class="typewriter"></div>
+    </div>
+  </div>
+
+  <script>
+    const intro = document.getElementById('intro');
+    const kiss = document.getElementById('kiss');
+    const envelope = document.getElementById('envelope');
+    const msg = document.getElementById('msg');
+    const overlay = document.getElementById('overlay');
+    const typeEl = document.getElementById('type');
+
+    const message = `Dear Alex,
+
+I am sorry for being cheesy
+please take your pills first before you read this 🤪
+
+I hope your morning feels as warm as my hugs and as sweet as my kisses 😘 I miss you so much already. If I could, I’d be there right now snuggling you and whispering in your ear "hey sexy boii, wanna get some fun?" haha. Oppssieeee 
+
+Thank you for being here, little did you know your presence brighten my day. You know how to made my day, and I hope can do the same. Life is so crazy, and you are the craziest thing that happened in my life, I never regret at all. 
+
+Have the best morning, hun. You’re my favorite reason to smile 💛`;
+
+    // Typewriter
+    function typeText(text, speed = 30) {
+      return new Promise(resolve => {
+        let i = 0;
+        typeEl.textContent = '';
+        const interval = setInterval(() => {
+          typeEl.textContent += text.charAt(i++);
+          if (i >= text.length) {
+            clearInterval(interval);
+            resolve();
+          }
+        }, speed);
+      });
+    }
+
+    // Step 1 → Step 2
+    kiss.addEventListener('click', () => {
+      intro.style.display = "none";
+      envelope.style.display = "block";
+      msg.style.display = "block";
+    });
+
+    // Open envelope → swing + show letter
+    envelope.addEventListener('click', () => {
+      envelope.classList.add('swing');
+      setTimeout(() => {
+        envelope.classList.add('open');
+        setTimeout(() => {
+          overlay.classList.add('show');
+          typeText(message);
+          startHearts();
+        }, 1800); // wait for letter to slide out
+      }, 1000); // wait for swing
+    });
+
+    function closeLetter() {
+      overlay.classList.remove('show');
+    }
+
+    // Floating hearts
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = (16 + Math.random() * 20) + 'px';
+        heart.style.animationDuration = (6 + Math.random() * 5) + 's';
+        heart.textContent = '💛';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 10000);
+      }, 800);
+    }
+  </script>
+</body>
+</html>
